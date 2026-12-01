@@ -5,6 +5,7 @@ import { errorHandler } from './middleware/errorHandler.js';
 import express from 'express';
 import 'dotenv/config';
 import { connectMongoDB } from './db/connectMongoDB.js';
+import notesRoutes from './routes/notesRoutes.js';
 
 const app = express();
 const PORT = process.env.PORT ?? 3000;
@@ -12,6 +13,8 @@ const PORT = process.env.PORT ?? 3000;
 app.use(logger);
 app.use(cors());
 app.use(express.json());
+
+app.use(notesRoutes);
 
 app.use(notFoundHandler);
 
