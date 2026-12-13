@@ -17,12 +17,9 @@ app.use(logger);
 app.use(cors());
 app.use(express.json());
 app.use(cookieParser());
-app.use(notesRoutes);
-app.use(authRoutes);
-
-app.use(notesRoutes);
 
 app.use(authRoutes);
+app.use(notesRoutes);
 
 app.use(notFoundHandler);
 
